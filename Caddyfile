@@ -27,3 +27,15 @@ https:// {
 http:// {
 	redir https://{host}{uri} permanent
 }
+
+# LinkEngine (/srv/apps/linkengine on the same host). Its gateway joins the daywise_default network
+# as linkengine-gateway. A named site takes precedence over the on-demand catch-all above, so tenant
+# domains are unaffected. Keep this block: deploys copy this file over the server's Caddyfile.
+linkengine.adfox.media {
+	encode zstd gzip
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		-Server
+	}
+	reverse_proxy linkengine-gateway:80
+}
